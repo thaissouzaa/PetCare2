@@ -25,6 +25,31 @@ public class PlanoController {
         }
     }
 
+    public boolean associarPlanoCliente(String login, Integer codigoPlano) {
+
+        try {
+            return crud.AssociarPlanoCliente(login, codigoPlano);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+    public boolean contratarPlanoCliente(String login, int codigoPlano,
+                                         int codigoServico, String inicio) {
+        try {
+            return crud.ContratarPlanoCliente(login, codigoPlano,
+                    codigoServico, inicio);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public ArrayList<String> selecionarAgendamentosPlano(String login) {
+        return crud.SelecionarAgendamentosPlano(login);
+    }
+
     public ArrayList<Plano> selecionarPlanos() {
         try { return crud.SelecionarPlanos(); }
         catch (Exception e) { e.printStackTrace(); return new ArrayList<>(); }
